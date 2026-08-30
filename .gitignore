@@ -14,3 +14,5 @@ build/
 dist/
 *.egg-info/
 
+# Personal notes
+INTERVIEW_NOTES.md

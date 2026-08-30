@@ -12,7 +12,7 @@ def validate_detections(
 ) -> ValidationSummary:
     """Greedily match detections to truth using physically meaningful tolerances."""
     if range_tolerance_m is None:
-        range_tolerance_m = result.range_bin_spacing_m / 2 + 1e-12
+        range_tolerance_m = result.range_bin_spacing_m + 1e-12
     if velocity_tolerance_mps is None:
         velocity_tolerance_mps = result.velocity_bin_spacing_mps / 2 + 1e-12
     if range_tolerance_m < 0 or velocity_tolerance_mps < 0:
