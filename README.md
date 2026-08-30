@@ -30,9 +30,38 @@ python main.py
 Run an example after installing the package:
 
 ```bash
-python examples/single_target.py
-python examples/cfar_demo.py
+python -m examples.single_target
+python -m examples.cfar_demo
 ```
+
+## Results
+
+### Three-target Range-Doppler detection
+
+![Range-Doppler map for the pedestrian, car, and wall scene](docs/images/three-target-range-doppler.png)
+
+The Range-Doppler map shows the simulated pedestrian, car, and wall at different
+ranges and radial velocities. White crosses mark the ground truth and red circles
+mark consolidated CA-CFAR detections. The target-associated detections align
+closely with all three true positions; the isolated red circles away from any
+ground-truth marker illustrate false alarms produced by noise.
+
+### Range-resolution limit
+
+![Range profile for two targets separated by one metre](docs/images/range-resolution.png)
+
+The two stationary targets are at 30 m and 31 m. With a 150 MHz bandwidth, the
+theoretical range resolution is `delta_R = c/(2B) = 1 m`, so this scene operates
+exactly at the nominal resolution limit. The dashed lines identify the two true
+ranges, while the measured range profile forms one broad, nearly flat-topped
+response rather than two clearly separated peaks.
+
+The theoretical resolution is a minimum-separation scale, not a guarantee that
+two targets at exactly that separation will appear as two distinct spikes. The
+Hann window reduces sidelobes but broadens each target's FFT main lobe. Here the
+two adjacent, equal-strength responses overlap and add coherently, leaving no
+clear valley between them. Targets separated by more than one resolution cell,
+or a different estimator/window tradeoff, would be easier to distinguish.
 
 ## Processing pipeline
 
